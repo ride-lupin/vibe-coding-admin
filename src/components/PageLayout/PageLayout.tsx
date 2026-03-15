@@ -1,11 +1,7 @@
-import type { ReactNode } from 'react'
+import { Outlet } from 'react-router-dom'
 import { HEADER_HEIGHT, SIDEBAR_WIDTH } from '@/constants'
 
-interface PageLayoutProps {
-  children: ReactNode
-}
-
-export function PageLayout({ children }: PageLayoutProps) {
+export function PageLayout() {
   return (
     <div className="flex min-h-screen bg-gray-50">
       <aside
@@ -24,7 +20,7 @@ export function PageLayout({ children }: PageLayoutProps) {
         />
 
         <main className="flex-1 p-6" style={{ marginTop: HEADER_HEIGHT }}>
-          {children}
+          <Outlet />
         </main>
       </div>
     </div>
